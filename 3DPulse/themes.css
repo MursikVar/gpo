@@ -1,0 +1,57 @@
+/* Light theme (default) */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --line-soft: #f1f5f9;
+
+  --accent: #2563eb;
+  --metric-accent: #3b82f6;
+
+  --status-border: #f1f5f9;
+  --status-bg: rgba(248, 250, 252, 0.92);
+  --status-main: #334155;
+
+  --tab-active-bg: #eef2f7;
+
+  --control-bg: #ffffff;
+  --control-text: #334155;
+  --control-border: #e2e8f0;
+  --control-hover-bg: #f8fafc;
+  --control-hover-text: #0f172a;
+  --control-hover-border: #cbd5e1;
+  --control-shadow: 0 10px 24px rgba(15, 23, 42, 0.045);
+  --control-shadow-hover: 0 16px 34px rgba(15, 23, 42, 0.065);
+}
+
+/* Dark theme */
+body[data-theme="ddd-dark"] {
+  --bg: #1f2020;
+  --surface: #2b2b2b;
+  --surface-strong: #2b2b2b;
+  --text: #f1f1f1;
+  --muted: #b3b3b3;
+  --border: #3c3c3c;
+  --line-soft: #3c3c3c;
+
+  --accent: #93c5fd;
+  --metric-accent: #60a5fa;
+
+  --status-border: #3c3c3c;
+  --status-bg: rgba(43, 43, 43, 0.92);
+  --status-main: #d2d2d2;
+
+  --tab-active-bg: #1f2020;
+
+  --control-bg: #2b2b2b;
+  --control-text: #d2d2d2;
+  --control-border: #3c3c3c;
+  --control-hover-bg: #343434;
+  --control-hover-text: #f1f1f1;
+  --control-hover-border: #5a5a5a;
+  --control-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  --control-shadow-hover: 0 16px 34px rgba(0, 0, 0, 0.24);
+}

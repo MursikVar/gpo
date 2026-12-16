@@ -1,0 +1,43 @@
+{
+  "name": "3DPulse",
+  "version": "1.5",
+  "manifest_version": 3,
+  "description": "Статистика продаж автора 3DDD и 3DSky: доход за день, неделю и месяц, разбивка по 3DSky, уведомления о продажах и подписчиках. Данные хранятся локально в браузере.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting",
+    "webRequest",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://3ddd.ru/*",
+    "https://3dsky.org/*",
+    "https://users.3ddd.ru/*",
+    "https://users.3dsky.org/*",
+    "https://models.3ddd.ru/*",
+    "https://models.3dsky.org/*",
+    "https://author-stats.3ddd.ru/*",
+    "https://user-subscriber.3ddd.ru/*",
+    "https://user-subscriber.3dsky.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "3DPulse",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "minimum_chrome_version": "114"
+}

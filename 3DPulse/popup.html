@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3DPulse</title>
+  <link rel="stylesheet" href="themes.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main aria-label="Основная панель">
+    <div class="dashboard-frame">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark"><img src="icons/Icon.png" alt="" /></div>
+          <div>
+            <div class="title" id="brandTitle">3DPulse</div>
+            <div class="subtitle" id="brandSubtitle">Моя стата и уведомления с 3ddd</div>
+          </div>
+        </div>
+      </header>
+
+      <nav class="main-tabs" aria-label="Разделы">
+        <div class="main-tabs-start">
+          <button id="tabBtnDashboard" class="main-tab active" type="button" aria-selected="true">Статистика</button>
+          <button id="tabBtnNotifications" class="main-tab" type="button" aria-selected="false">
+            Уведомления <span id="notifyTabBadge" class="main-tab-badge" hidden>0</span>
+          </button>
+        </div>
+        <div class="main-tabs-end">
+          <button id="refresh" class="main-tab main-tab-icon" type="button" aria-label="Обновить" title="Обновить">
+            <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+            </svg>
+          </button>
+          <button id="tabBtnSettings" class="main-tab main-tab-icon" type="button" aria-label="Настройки" title="Настройки" aria-selected="false">
+            <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.93-3.34a.49.49 0 0 0-.59-.22l-2.39.96a7.02 7.02 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.48-.42h-3.86a.49.49 0 0 0-.48.42l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.49.49 0 0 0-.59.22L2.71 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.93 3.34a.49.49 0 0 0 .59.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54a.49.49 0 0 0 .48.42h3.86a.49.49 0 0 0 .48-.42l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96a.49.49 0 0 0 .59-.22l1.93-3.34a.49.49 0 0 0-.12-.61l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <section id="tabDashboard" class="tab-panel active" aria-label="Статистика" aria-hidden="false">
+        <section id="saleAlertWrap" class="sale-alert" hidden aria-label="Новые уведомления">
+          <div class="sale-alert-head">
+            <div class="sale-alert-title" id="saleAlertTitle">Новые события</div>
+            <button id="saleAlertOpen" class="sale-alert-link" type="button">Открыть</button>
+          </div>
+          <div id="saleAlertList" class="sale-alert-list"></div>
+        </section>
+
+        <section class="statusline" id="statusline" role="status" aria-live="polite" aria-atomic="true">
+          <div class="status-main" id="hint">Ожидает обновления</div>
+          <div class="status-sub" id="progressText">Последняя статистика появится здесь после загрузки.</div>
+        </section>
+
+        <section class="metrics-grid" aria-label="Верхние показатели">
+          <div class="card today-history-card">
+            <div class="today-history" role="group" aria-label="Сегодня и три предыдущих дня (МСК)">
+              <div class="today-history-main">
+                <div class="today-history-head">
+                  <span class="today-history-title">Сегодня</span>
+                  <span class="today-history-date" id="todayHistoryDate">—</span>
+                </div>
+                <div class="today-history-sum" id="todayHistorySum">—</div>
+                <div class="today-history-sub">Всего продаж</div>
+                <div class="today-history-sales" id="todayHistorySales">—</div>
+              </div>
+              <div class="today-history-aside">
+                <div class="today-history-aside-title">Ранее</div>
+                <div id="todayHistoryEarlier" class="today-history-earlier"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card today-history-card">
+            <div class="today-history" role="group" aria-label="Эта неделя и три предыдущие (МСК, Пн–Вс)">
+              <div class="today-history-main">
+                <div class="today-history-head">
+                  <span class="today-history-title">Неделя</span>
+                  <span class="today-history-date" id="weekHistoryDate">—</span>
+                </div>
+                <div class="today-history-sum" id="weekHistorySum">—</div>
+                <div class="today-history-sub">Всего продаж</div>
+                <div class="today-history-sales" id="weekHistorySales">—</div>
+              </div>
+              <div class="today-history-aside">
+                <div class="today-history-aside-title">Ранее</div>
+                <div id="weekHistoryEarlier" class="today-history-earlier"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card today-history-card">
+            <div class="today-history" role="group" aria-label="Этот месяц и три предыдущих (МСК)">
+              <div class="today-history-main">
+                <div class="today-history-head">
+                  <span class="today-history-title">Месяц</span>
+                  <span class="today-history-date" id="monthHistoryDate">—</span>
+                </div>
+                <div class="today-history-sum" id="monthHistorySum">—</div>
+                <div class="today-history-sub">Всего продаж</div>
+                <div class="today-history-sales" id="monthHistorySales">—</div>
+              </div>
+              <div class="today-history-aside">
+                <div class="today-history-aside-title">Ранее</div>
+                <div id="monthHistoryEarlier" class="today-history-earlier"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card metric-card">
+            <div class="metric-label">С начала года</div>
+            <div class="metric-value" id="metricYtd">—</div>
+          </div>
+          <div class="card metric-card">
+            <div class="metric-label">Заработано за всё время</div>
+            <div class="metric-value" id="metricAllTime">—</div>
+          </div>
+        </section>
+
+      </section>
+
+      <section id="tabNotifications" class="tab-panel" hidden aria-label="Уведомления">
+        <div class="notify-panel-head">
+          <div>
+            <div class="section-title">История за 24 часа</div>
+            <div class="muted notify-hint">Продажи, подписки и отписки</div>
+          </div>
+          <div class="notify-panel-actions">
+            <button id="markNotifyRead" class="action-btn secondary compact" type="button">Прочитано</button>
+            <button id="clearNotifyHistory" class="action-btn secondary compact" type="button">Очистить</button>
+          </div>
+        </div>
+        <div id="notifyHistoryList" class="notify-history-list">Загрузка…</div>
+      </section>
+
+      <section id="tabSettings" class="tab-panel" hidden aria-label="Настройки">
+        <div class="settings-section">
+          <div class="section-title">Данные и интерфейс</div>
+          <div class="settings-actions">
+            <button id="fullSync" class="action-btn secondary" type="button" title="Полная загрузка всех продаж и истории выплат">Синхронизировать базу</button>
+            <button id="themeBtn" class="action-btn secondary" type="button">Light</button>
+          </div>
+        </div>
+
+        <section class="settings-section notify-row" aria-label="Фоновые уведомления">
+          <div class="section-title">Уведомления</div>
+
+          <label class="toggle-row">
+            <span class="toggle-label">Продажи: в расширении после фонового «Обновить»</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="saleNotifyToggle" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+            </span>
+          </label>
+
+          <label class="toggle-row">
+            <span class="toggle-label">Подписчики: сравнивать список с /user/</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="followerNotifyToggle" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+            </span>
+          </label>
+
+          <label class="toggle-row">
+            <span class="toggle-label">Панель уведомлений Windows</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="notifyWindowsToggle" />
+              <span class="toggle-slider" aria-hidden="true"></span>
+            </span>
+          </label>
+
+          <div class="notify-actions">
+            <button id="syncSubscribers" class="action-btn secondary compact" type="button" title="Запомнить текущий полный список подписчиков">Запомнить подписчиков</button>
+            <span id="subscriberStat" class="muted notify-hint">Подписчики: —</span>
+          </div>
+
+          <label class="notify-poll muted">
+            Фон каждые
+            <select id="saleNotifyPoll">
+              <option value="0">выкл.</option>
+              <option value="5">5 мин</option>
+              <option value="10">10 мин</option>
+              <option value="15">15 мин</option>
+              <option value="30">30 мин</option>
+              <option value="60">1 ч</option>
+            </select>
+            <span class="notify-hint">(продажи + подписчики)</span>
+          </label>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
